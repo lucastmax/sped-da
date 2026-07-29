@@ -3409,26 +3409,26 @@ class Danfe extends DaCommon
                 }
                 // QTDADE
                 $qCom  = $prod->getElementsByTagName("qCom")->item(0);
-                $texto = number_format($qCom->nodeValue, $this->qComCasasDec, ",", ".");
+                $texto = number_format($qCom->nodeValue, $this->quantidadeCasasDecimais($qCom->nodeValue), ",", ".");
                 $this->pdf->textBox($x, $y, $w7, $h, $texto, $aFont, 'T', $alinhamento, 0, '');
                 // QTDADE Tributável
                 if ($mostrarUnidadeTributavel) {
                     $qTrib = $prod->getElementsByTagName("qTrib")->item(0);
                     if (!empty($qTrib)) {
-                        $texto = number_format($qTrib->nodeValue, $this->qComCasasDec, ",", ".");
+                        $texto = number_format($qTrib->nodeValue, $this->quantidadeCasasDecimais($qTrib->nodeValue), ",", ".");
                         $this->pdf->textBox($x, $yTrib, $w7, $h, $texto, $aFont, 'T', $alinhamento, 0, '');
                     }
                 }
                 $x += $w7;
                 // Valor Unitário
                 $vUnCom = $prod->getElementsByTagName("vUnCom")->item(0);
-                $texto  = number_format($vUnCom->nodeValue, $this->vUnComCasasDec, ",", ".");
+                $texto  = number_format($vUnCom->nodeValue, $this->quantidadeCasasDecimais($vUnCom->nodeValue), ",", ".");
                 $this->pdf->textBox($x, $y, $w8, $h, $texto, $aFont, 'T', $alinhamento, 0, '');
                 // Valor Unitário Tributável
                 if ($mostrarUnidadeTributavel) {
                     $vUnTrib = $prod->getElementsByTagName("vUnTrib")->item(0);
                     if (!empty($vUnTrib)) {
-                        $texto = number_format($vUnTrib->nodeValue, $this->vUnComCasasDec, ",", ".");
+                        $texto = number_format($vUnTrib->nodeValue, $this->quantidadeCasasDecimais($vUnTrib->nodeValue), ",", ".");
                         $this->pdf->textBox($x, $yTrib, $w8, $h, $texto, $aFont, 'T', $alinhamento, 0, '');
                     }
                 }
@@ -4309,4 +4309,12 @@ class Danfe extends DaCommon
 
         $this->pdf->line($x, $y, $x, $yfinal);
     }
+
+    private function quantidadeCasasDecimais($valor) {
+    if (preg_match('/[.,](\d+)$/', trim($valor), $matches)) {
+        return strlen($matches[1]);
+    }
+
+    return 0;
+}
 }
