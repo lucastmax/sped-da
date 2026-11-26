@@ -452,7 +452,7 @@ class DanfeRtc extends Danfe
         $this->pdf->textBox($xQtd, $y + $lh, $cols[2], $lh, $un === '' ? '' : '[' . $un . ']', $aFont, 'T', 'C', 0, '');
 
         $xUnit = $xQtd + $cols[2];
-        $this->pdf->textBox($xUnit, $y, $cols[3], $lh, $this->textoNumero($prod, 'vUnCom'), $aFont, 'T', 'R', 0, '');
+        $this->pdf->textBox($xUnit, $y, $cols[3], $lh, $this->textoQuantidade($prod, 'vUnCom'), $aFont, 'T', 'R', 0, '');
         $xTotal = $xUnit + $cols[3];
         $this->pdf->textBox($xTotal, $y, $cols[4], $lh, $this->textoNumero($prod, 'vProd'), $aFont, 'T', 'R', 0, '');
 
@@ -872,9 +872,9 @@ class DanfeRtc extends Danfe
         if (empty($campo) || $campo->nodeValue === '') {
             return '';
         }
-        $texto = number_format((float) $campo->nodeValue, 4, ',', '.');
+        $valor = $campo->nodeValue;
 
-        return rtrim(rtrim($texto, '0'), ',');
+        return number_format((float) $valor, $this->quantidadeCasasDecimais($valor), ',', '.');
     }
 
     /**
