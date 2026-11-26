@@ -4310,11 +4310,18 @@ class Danfe extends DaCommon
         $this->pdf->line($x, $y, $x, $yfinal);
     }
 
-    private function quantidadeCasasDecimais($valor) {
-    if (preg_match('/[.,](\d+)$/', trim($valor), $matches)) {
-        return strlen($matches[1]);
-    }
+    /**
+     * Retorna a quantidade de casas decimais informada no valor do XML
+     *
+     * @param string $valor
+     * @return int
+     */
+    protected function quantidadeCasasDecimais($valor)
+    {
+        if (preg_match('/[.,](\d+)$/', trim((string) $valor), $matches)) {
+            return strlen($matches[1]);
+        }
 
-    return 0;
-}
+        return 0;
+    }
 }
