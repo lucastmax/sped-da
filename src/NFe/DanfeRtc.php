@@ -444,8 +444,8 @@ class DanfeRtc extends Danfe
 
         $xCst = $x + $cols[0];
         $this->pdf->textBox($xCst, $y, $cols[1], $lh, $this->cstItem($det), $aFont, 'T', 'C', 0, '');
-        $this->pdf->textBox($xCst, $y + $lh, $cols[1], $lh, $this->getTagValue($prod, 'CFOP'), $aFont, 'T', 'C', 0, '');
-
+        $this->pdf->textBox($xCst, $y + $lh, $cols[1], $lh, "CFOP..." .$this->getTagValue($prod, 'CFOP'), $aFont, 'T', 'C', 0, '');
+    
         $xQtd = $xCst + $cols[1];
         $un = $this->getTagValue($prod, 'uCom');
         $this->pdf->textBox($xQtd, $y, $cols[2], $lh, $this->textoQuantidade($prod, 'qCom'), $aFont, 'T', 'C', 0, '');
@@ -785,18 +785,14 @@ class DanfeRtc extends Danfe
      */
     protected function cstItem($det)
     {
-        $ibscbs = $this->primeiroFilho($det->getElementsByTagName('imposto')->item(0), 'IBSCBS');
-        $cst = $this->getTagValue($ibscbs, 'CST');
-        if ($cst !== '') {
-            return $cst;
-        }
         $icms = $det->getElementsByTagName('ICMS')->item(0);
         $cst = $this->getTagValue($icms, 'CST');
         if ($cst === '') {
             $cst = $this->getTagValue($icms, 'CSOSN');
+            return "CSTSN...$cst";
         }
 
-        return $cst;
+        return "CST...$cst";
     }
 
     /**
