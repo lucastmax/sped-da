@@ -789,7 +789,7 @@ class DanfeRtc extends Danfe
         $cst = $this->getTagValue($icms, 'CST');
         if ($cst === '') {
             $cst = $this->getTagValue($icms, 'CSOSN');
-            return "CSTSN...$cst";
+            return "CSOSN...$cst";
         }
 
         return "CST...$cst";
